@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Modern Python Web Frontends Without React</title>
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+        <link rel="stylesheet" href="prelude.css">
+        <style>
+		body,
+		section {
+			font-family: "Lato", sans-serif !important;
+		}
+
+		h1,
+		h2,
+		h3,
+		h4,
+		h5 {
+			font-family: "Exo 2", sans-serif !important;
+		}
+
+		.highlight {
+			color: #B87333 !important;
+		}
+        </style>
+    </head>
+    <body>
+        <div style="position: absolute;
+                    bottom:0.5em;
+                    font-size:2em;
+                    text-align: left;
+                    width: 100%;
+                    color: gray;
+                    padding-left: 0.5em">
+            prelude.tech | @sheena@fosstodon.org | https://sheenaoc.com | x: @sheena_oconnell
+        </div>
+        <div style="position: absolute; opacity:0.1; right: 7em; top: 2em">
+            <img src="images/prelude-leaf.svg" style="transform: scale(2.5);" />
+        </div>
+        <div style="position: absolute; opacity:0.1; left: 0em; bottom: 0em">
+            <img src="images/prelude-leaf.svg" style="transform: scale(1.5);" />
+        </div>
+        <div style="position: absolute; top:1em; left:1em">
+            <img src="images/prelude-logo.svg" width="250em" />
+        </div>
+        <div class="reveal">
+            <div class="slides">
+                <section>
+                    <h1>Modern Python Web Frontends</h1>
+                    <h2 class="fragment">Without React</h2>
+                </section>
+                <section>
+                    <h2>What you'll learn</h2>
+                    <ul>
+                        <li class="fragment"><strong>HTMX</strong>: talk to the server, swap in HTML</li>
+                        <li class="fragment"><strong>Alpine.js</strong>: small bits of behaviour in the browser</li>
+                        <li class="fragment"><strong>Tailwind</strong>: style with utility classes</li>
+                        <li class="fragment"><strong>Playwright</strong>: test it all in a real browser</li>
+                    </ul>
+                    <p class="fragment">With Django. No build step.</p>
+                </section>
+                <section>
+                    <h2>Hi, I'm Sheena</h2>
+                    <span class="fragment">🧗‍♀️🏕️🧭🇿🇦🖊️🛠️🔥🐕🎸👩🏻‍💻 🧑‍🏫📐</span>
+                    <br />
+                    <br />
+                    <ul>
+                        <li class="fragment">Python Software Foundation Director (Executive committee)</li>
+                        <li class="fragment">Python conference organiser, supporter</li>
+                        <li class="fragment">Spent about 5 years @ non profit learning-earning bootcamp</li>
+                        <li class="fragment">Founded Guild of Educators</li>
+                        <li class="fragment">Founded Prelude.tech</li>
+                        <li class="fragment">Recently Founded First Class Training</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Prelude</h2>
+                    <p class="fragment">Helping companies build stronger, more effective software teams</p>
+                    <ul>
+                        <li class="fragment">Practical, hands-on group workshops</li>
+                        <li class="fragment">Custom workshops built around your team</li>
+                        <li class="fragment">Coaching: software dev, agentic engineering, professional skills</li>
+                    </ul>
+                    <p class="fragment">hello@prelude.tech</p>
+                </section>
+                <section>
+                    <h2>A brief history of the web</h2>
+                </section>
+                <section>
+                    <h3>Server-rendered HTML</h3>
+                    <img src="../docs/diagrams/server-rendered-html.drawio.svg"
+                         alt="Every click sends a request, and the server sends back a whole new page" />
+                    <p class="fragment">Simple, but every interaction is a full page reload</p>
+                </section>
+                <section>
+                    <h3>jQuery + AJAX</h3>
+                    <img src="../docs/diagrams/jquery-ajax.drawio.svg"
+                         alt="jQuery handles events, asks the server for JSON and updates the DOM by hand" />
+                    <p class="fragment">A tangle of event handlers, plus a JSON API to keep in sync</p>
+                </section>
+                <section>
+                    <h3>Angular</h3>
+                    <img src="../docs/diagrams/angular-app-in-browser.drawio.svg"
+                         alt="The app lives in the browser with its own data, templates and logic. The server serves JSON" />
+                    <p class="fragment">The app moves into the browser</p>
+                </section>
+                <section>
+                    <h3>React</h3>
+                    <p class="fragment">Components: small, reusable pieces that re-render when their data changes</p>
+                    <p class="fragment">A genuinely good idea</p>
+                </section>
+                <section>
+                    <h3>Build pipelines everywhere</h3>
+                    <img src="../docs/diagrams/build-and-test-pipelines.drawio.svg"
+                         alt="Separate frontend and backend build and test pipelines, plus integration tests" />
+                </section>
+                <section>
+                    <h3>Problem, solution, problem, solution...</h3>
+                    <img src="../docs/diagrams/problem-solution-cycle.drawio.svg"
+                         alt="Every solution brings a new problem, solved with yet another complicated solution" />
+                </section>
+                <section>
+                    <h2>What modern frontends need</h2>
+                    <ul>
+                        <li class="fragment">Render HTML</li>
+                        <li class="fragment">React to events</li>
+                        <li class="fragment">Send data to the backend</li>
+                        <li class="fragment">Re-render parts of the page</li>
+                        <li class="fragment">Sometimes: live updates from the backend</li>
+                        <li class="fragment">Sometimes: a bit of state in the browser</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>What if HTML was just good enough?</h2>
+                </section>
+                <section>
+                    <h2>What to expect</h2>
+                    <ul>
+                        <li class="fragment">A brief introduction, not a deep-dive</li>
+                        <li class="fragment">We skip the fancy stuff</li>
+                        <li class="fragment">We take some shortcuts (CDNs!)</li>
+                        <li class="fragment">The 80% you'll actually use</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+        <script>
+		Reveal.initialize({
+			hash: true,
+			plugins: [RevealNotes]
+		});
+        </script>
+    </body>
+</html>

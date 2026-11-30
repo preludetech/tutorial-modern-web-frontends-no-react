@@ -1,0 +1,58 @@
+/*-- scss:defaults --*/
+
+// Colors and fonts taken from https://prelude.tech/
+$midnight-blue: #06213b;
+$soft-green: #7BBF68;
+$muted-teal: #5e8d83;
+$slate-gray: #2F4F4F;
+$copper-bronze: #B87333;
+$offwhite-gray: #FEFFFA;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap";
+
+$font-family-sans-serif: "Lato", sans-serif;
+$headings-font-family: "Exo 2", sans-serif;
+$headings-font-weight: 700;
+
+$body-bg: $offwhite-gray;
+$body-color: $midnight-blue;
+$primary: $midnight-blue;
+$secondary: $slate-gray;
+$success: $soft-green;
+$warning: $copper-bronze;
+$info: $muted-teal;
+
+$link-color: $muted-teal;
+
+$navbar-bg: $midnight-blue;
+$navbar-fg: #ffffff;
+$navbar-hl: $soft-green;
+
+$sidebar-hl: $muted-teal;
+
+$code-color: $copper-bronze;
+
+/*-- scss:rules --*/
+
+h1, h2, h3 {
+  color: $midnight-blue;
+}
+
+.title {
+  border-bottom: 4px solid $soft-green;
+  padding-bottom: 0.25em;
+}
+
+// More breathing room in the left sidebar and the "On this page" TOC
+.sidebar-navigation .sidebar-item {
+  margin-bottom: 0.8em;
+}
+
+#TOC li {
+  margin-bottom: 0.5em;
+}
+
+blockquote {
+  border-left: 4px solid $soft-green;
+  background: rgba($soft-green, 0.1);
+}

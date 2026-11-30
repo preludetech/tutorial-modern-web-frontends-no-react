@@ -1,0 +1,5 @@
+---
+title: "Goal 2: Cross out the todo items when we save"
+---
+
+Coming soon.

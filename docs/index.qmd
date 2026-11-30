@@ -1,9 +1,9 @@
 ---
-title: "Modern Web Frontends Without React"
+title: "Modern Python Web Frontends Without React"
 ---
 
 This tutorial introduces the basics of HTMX, Alpine.js, Tailwind and Playwright.
 
 ## Getting started
 
-Follow the setup steps in the project README, then come back here.
+Follow the setup steps in the project README, then come back here.  

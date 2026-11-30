@@ -7,8 +7,38 @@ website:
     left:
       - href: index.qmd
         text: Home
+  sidebar:
+    style: docked
+    collapse-level: 1
+    contents:
+      - index.qmd
+      - 01-tools-we-will-cover.qmd
+      - 02-why-this-matters.qmd
+      - 03-setting-up-the-project.qmd
+      - section: goal-1/index.qmd
+        contents:
+          - goal-1/introduction-to-htmx.qmd
+          - goal-1/writing-the-code.qmd
+      - section: goal-2/index.qmd
+        contents:
+          - goal-2/how-re-rendering-with-htmx-works.qmd
+          - goal-2/writing-the-code.qmd
+      - section: goal-3/index.qmd
+        contents:
+          - goal-3/writing-the-code.qmd
+      - section: goal-4/index.qmd
+        contents:
+          - goal-4/introduction-to-alpinejs.qmd
+          - goal-4/writing-the-code.qmd
+      - section: goal-5/index.qmd
+        contents:
+          - goal-5/introduction-to-playwright.qmd
+          - goal-5/writing-the-code.qmd
+      - goal-6-keep-learning.qmd
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - prelude.scss
     toc: true

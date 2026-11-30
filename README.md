@@ -4,19 +4,20 @@ Find the tutorial documentation here:
 
 [https://preludetech.github.io/tutorial-modern-web-frontends-no-react/](https://preludetech.github.io/tutorial-modern-web-frontends-no-react/)
 
-## Running the tutorial site locally
+
+## Installation
+
+We'll be adding modern frontend features to a Django project. It's best to have the project up and running before the workshop starts. Please follow these instructions:
+
+[docs/05-setting-up-the-project.qmd](docs/05-setting-up-the-project.qmd)
+
+## Running the tutorial docs site locally
 
 Install [Quarto](https://quarto.org/)
 
 ```
 quarto preview docs
 ```
-
-## Installation
-
-Follow the setup instructions here:
-
-[docs/05-setting-up-the-project.qmd](docs/05-setting-up-the-project.qmd)
 
 ## What to expect 
 

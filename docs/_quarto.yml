@@ -45,6 +45,7 @@ website:
           - goal-5/introduction-to-playwright.qmd
           - goal-5/exploring-with-codegen.qmd
           - goal-5/writing-the-code.qmd
+      - recap.qmd
       - section: keep-learning/index.qmd
         contents:
           - keep-learning/extra-challenges.qmd

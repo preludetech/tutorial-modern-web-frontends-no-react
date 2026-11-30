@@ -19,20 +19,16 @@ If you get stuck, you can see the finished code for this goal on the `5-playwrig
 
 Everything is already installed. You ran `uv sync` and `uv run playwright install` when you set up the project. Let's look at what's there.
 
-Open `pyproject.toml`. These are the testing packages:
+Open `pyproject.toml`. The testing packages are in the `dev` dependency group, next to django-browser-reload, because the app doesn't need them to run:
 
 ```{.toml filename="pyproject.toml"}
-dependencies = [
-    "django>=6.1.3",
-    "django-browser-reload>=1.21.0",
-    "pytest-env>=1.8.8",
-    "pytest-playwright>=0.10.0",
-]
-
 [dependency-groups]
 dev = [
+    "django-browser-reload>=1.21.0",
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
+    "pytest-env>=1.8.8",
+    "pytest-playwright>=0.10.0",
 ]
 ```
 

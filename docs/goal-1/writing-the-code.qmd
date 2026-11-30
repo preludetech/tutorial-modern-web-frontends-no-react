@@ -2,4 +2,108 @@
 title: "Writing the code"
 ---
 
-Coming soon.
+Right now, you can tick a checkbox, but nothing gets saved. Refresh the page and the tick is gone.
+
+## Goal
+
+- Watch for when the user clicks a checkbox.
+- Send a `POST` request to the backend.
+- The backend saves the change to the database.
+- No response is needed, because the checkbox already looks checked.
+
+::: {.callout-tip}
+If you get stuck, you can see the finished code for this goal on the `1-check-boxes-should-save-to-db` branch.
+:::
+
+## 1. Add a view
+
+Open `todo/views.py` and add a new view function at the bottom:
+
+```{.python filename="todo/views.py"}
+def toggle_todo_done(request, pk):
+    todo = get_object_or_404(TodoItem, pk=pk)
+    todo.done = not todo.done
+    todo.save()
+    return HttpResponse()
+```
+
+Here's what it does:
+
+- `pk` is the "primary key" of the todo item: its unique id in the database. It will come from the URL.
+- `get_object_or_404` fetches the item. If there's no item with that `pk`, Django returns a "404 Not Found" response instead.
+- `todo.done = not todo.done` flips the value: `True` becomes `False`, and `False` becomes `True`.
+- `todo.save()` writes the change to the database.
+- `HttpResponse()` sends back an empty response. We don't need to send anything back yet. We just want the database to be updated.
+
+This uses two things we haven't imported yet. Update the imports at the top of the file:
+
+```{.python filename="todo/views.py"}
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+```
+
+## 2. Add a URL
+
+Open `todo/urls.py` and add a new path:
+
+```{.python filename="todo/urls.py"}
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('todo/<int:pk>/toggle/', views.toggle_todo_done, name='toggle_todo_done'),
+]
+```
+
+The `<int:pk>` part captures a number from the URL and passes it to the view as `pk`. So a request to `/todo/3/toggle/` calls `toggle_todo_done(request, pk=3)`.
+
+## 3. Make the checkbox talk to the server
+
+Now for the HTMX part. Open `todo/templates/todo/partials/todo_item.html` and add two attributes to the checkbox:
+
+```{.django filename="todo/templates/todo/partials/todo_item.html"}
+<input type="checkbox" {% if item.done %}checked{% endif %} hx-trigger="click" hx-post="{% url 'toggle_todo_done' item.pk %}">
+```
+
+- `hx-trigger="click"` tells HTMX to act when the checkbox is clicked.
+- `hx-post="..."` tells HTMX to send a `POST` request to that URL.
+- `{% url 'toggle_todo_done' item.pk %}` builds the URL for us, using the `name` we gave the path in `urls.py`. For an item with `pk` 3, it becomes `/todo/3/toggle/`.
+
+We don't need `hx-target` or `hx-swap` here. The server sends back an empty response, so there's nothing to put on the page.
+
+## 4. Try it out
+
+Make sure the server is running, open <http://127.0.0.1:8000/> and click a checkbox.
+
+It doesn't work! Open your browser's developer tools and look at the **Network** tab. You'll see that the `POST` request failed with a **403 Forbidden** error.
+
+### What went wrong: CSRF protection
+
+Django protects every `POST` request against [Cross-Site Request Forgery (CSRF)](https://docs.djangoproject.com/en/stable/ref/csrf/) attacks. It only accepts a `POST` request if it includes a secret token that Django gave the page.
+
+Our "Add new item" form already does this, with the `{% csrf_token %}` tag. But the request from our checkbox isn't coming from a form, so it doesn't include the token.
+
+### The fix: send the token as a header
+
+We can tell HTMX to send the token as a header with every request. Open `todo/templates/todo/_base.html` and add an `hx-headers` attribute to the `<body>` tag:
+
+```{.django filename="todo/templates/todo/_base.html"}
+<body class="h-dvh flex flex-col"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+```
+
+[`hx-headers`](https://htmx.org/attributes/hx-headers/) adds extra headers to HTMX requests. Django looks for the token in a header called `X-CSRFToken`.
+
+HTMX attributes are *inherited*: elements inside the `<body>` pick up attributes from the `<body>`. So by putting `hx-headers` on the `<body>`, every HTMX request on every page will include the token. We only have to do this once.
+
+## 5. Try it again
+
+Refresh the page and click a checkbox. This time, the Network tab shows the request succeeding with a **200 OK**.
+
+Now refresh the page. The checkbox stays ticked. 🎉 It was saved to the database.
+
+You might notice something odd though. When you tick an item, it doesn't get crossed out until you refresh the page. That's because the crossed-out styling comes from the server, and we're not re-rendering anything yet. We'll fix that in the next goal.
+
+## Recap
+
+- We added a view and a URL that flip a todo item's `done` value.
+- We used `hx-trigger` and `hx-post` to send a request when the checkbox is clicked.
+- We used `hx-headers` on the `<body>` to send Django's CSRF token with every HTMX request.

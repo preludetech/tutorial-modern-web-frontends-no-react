@@ -2,4 +2,40 @@
 title: "Tools we will cover"
 ---
 
-Coming soon.
+This tutorial focuses on four frontend tools. They all work alongside a normal server-rendered web app, so you don't need React or a JavaScript build step.
+
+## The main tools
+
+### HTMX
+
+[HTMX](https://htmx.org/) lets HTML elements make requests to the server and swap the response into the page. You add attributes like `hx-post`, `hx-trigger`, `hx-target` and `hx-swap` to your HTML, and the server sends back HTML fragments.
+
+We use it to save checkbox changes to the database and to re-render todo items and the todo list without a full page reload.
+
+### Alpine.js
+
+[Alpine.js](https://alpinejs.dev/) adds small bits of behaviour that happen entirely in the browser. You add attributes like `x-data`, `x-on:click` and `x-show` to your HTML.
+
+We use it to show and hide each todo item's description.
+
+### Tailwind CSS
+
+[Tailwind CSS](https://tailwindcss.com/) is a CSS framework made of small utility classes, like `font-bold`, `text-gray-400` and `line-through`. You style elements by adding classes directly in your HTML.
+
+We load it straight from a CDN, so there is nothing to install or build.
+
+### Playwright
+
+[Playwright](https://playwright.dev/python/) is a browser automation tool. It drives a real browser so you can write tests that click on things and check what the user sees.
+
+We use it through the `pytest-playwright` plugin to test the features we build.
+
+## Supporting tools
+
+These are already set up in the project. You don't need to know them well to follow along.
+
+- [Django](https://www.djangoproject.com/): the Python web framework that serves our pages and HTML fragments.
+- [SQLite](https://www.sqlite.org/): the database where our todos are stored.
+- [uv](https://docs.astral.sh/uv/): manages the Python version, virtual environment and dependencies.
+- [pytest](https://docs.pytest.org/) and [pytest-django](https://pytest-django.readthedocs.io/): run our tests.
+- [django-browser-reload](https://github.com/adamchainz/django-browser-reload): refreshes the browser automatically when you change a template or Python file.

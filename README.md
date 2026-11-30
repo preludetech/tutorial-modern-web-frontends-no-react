@@ -1,9 +1,18 @@
 # Tutorial: Modern Python Web Frontends Without React
  
-
 Find the tutorial documentation here:
 
 [https://preludetech.github.io/tutorial-modern-web-frontends-no-react/](https://preludetech.github.io/tutorial-modern-web-frontends-no-react/)
+
+## Running the tutorial site locally
+
+Install [Quarto](https://quarto.org/)
+
+```
+quarto preview docs
+```
+
+
 
 
 ## Installation 
@@ -27,7 +36,7 @@ uv sync
 We'll be using Playwright towards the end of the tutorial. It's a browser automation testing tool
 
 ```
-playwright install
+uv run playwright install
 ```
 
 There is a chance that it will say your system is missing dependencies, but it will tell you how to install them.

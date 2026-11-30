@@ -2,4 +2,94 @@
 title: "Setting up the project"
 ---
 
-Coming soon.
+Before we start writing code, let's get the starter project running on your computer.
+
+## 1. Get the code
+
+Clone the repository and move into the project folder:
+
+```bash
+git clone https://github.com/preludetech/tutorial-modern-web-frontends-no-react.git
+cd tutorial-modern-web-frontends-no-react
+```
+
+## 2. Install uv
+
+We use [uv](https://docs.astral.sh/uv/) to manage Python and our dependencies. Follow the [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/) for your operating system.
+
+Check that it worked:
+
+```bash
+uv --version
+```
+
+## 3. Install the Python packages
+
+This downloads all the Python dependencies and sets up a virtual environment for you:
+
+```bash
+uv sync
+```
+
+## 4. Install Playwright's browsers
+
+We'll use Playwright towards the end of the tutorial. It drives real browsers, so it needs to download them first:
+
+```bash
+uv run playwright install
+```
+
+Playwright might tell you that your system is missing some dependencies. If it does, it will also tell you the command to install them.
+
+Check that everything works by running the tests:
+
+```bash
+uv run pytest
+```
+
+You should see `1 passed`.
+
+## 5. Set up the database
+
+We're using SQLite, so there is no database server to install. First, create the tables:
+
+```bash
+uv run python manage.py migrate
+```
+
+Then add some example todo items:
+
+```bash
+uv run python manage.py add_todos
+```
+
+::: {.callout-tip}
+If you ever want to start over with a fresh list, delete all the todos and add them again:
+
+```bash
+uv run python manage.py delete_todos
+uv run python manage.py add_todos
+```
+:::
+
+## 6. Run the development server
+
+```bash
+uv run python manage.py runserver
+```
+
+Now open <http://127.0.0.1:8000/> in your browser. You should see a todo list with the heading "Get this done".
+
+The project uses [django-browser-reload](https://github.com/adamchainz/django-browser-reload), so the page will refresh automatically whenever you save a template or Python file. Keep the server running while you work through the tutorial.
+
+## What to expect
+
+The app looks nice enough, but it isn't finished yet. Try it out:
+
+- You **can** add a new todo item using the form at the bottom of the page.
+- You **can** tick a checkbox, but nothing gets saved. Refresh the page and your tick is gone.
+- Done items aren't sorted to the bottom of the list.
+- Every item's description is always visible.
+- There are no tests for any of the app's behaviour.
+
+Each of these is one of the goals in this tutorial. By the end, they'll all be fixed.

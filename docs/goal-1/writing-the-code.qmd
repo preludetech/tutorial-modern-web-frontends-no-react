@@ -11,38 +11,28 @@ Right now, you can tick a checkbox, but nothing gets saved. Refresh the page and
 - The backend saves the change to the database.
 - No response is needed, because the checkbox already looks checked.
 
+
 ::: {.callout-tip}
 If you get stuck, you can see the finished code for this goal on the `1-check-boxes-should-save-to-db` branch.
 :::
 
-## 1. Add a view
+## Installing HTMX
 
-Open `todo/views.py` and add a new view function at the bottom:
+HTMX is already installed. Open `todo/templates/todo/_base.html` and look inside the `<head>`:
 
-```{.python filename="todo/views.py"}
-def toggle_todo_done(request, pk):
-    todo = get_object_or_404(TodoItem, pk=pk)
-    todo.done = not todo.done
-    todo.save()
-    return HttpResponse()
+```{.html filename="todo/templates/todo/_base.html"}
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
 ```
 
-Here's what it does:
+This loads HTMX from a CDN (Content Delivery Network). Every page extends `_base.html`, so every page gets HTMX.
 
-- `pk` is the "primary key" of the todo item: its unique id in the database. It will come from the URL.
-- `get_object_or_404` fetches the item. If there's no item with that `pk`, Django returns a "404 Not Found" response instead.
-- `todo.done = not todo.done` flips the value: `True` becomes `False`, and `False` becomes `True`.
-- `todo.save()` writes the change to the database.
-- `HttpResponse()` sends back an empty response. We don't need to send anything back yet. We just want the database to be updated.
+This is fine for our purposes. In a serious project you would want to install it more carefully, for example by downloading a copy and serving it yourself. See the [HTMX installation docs](https://htmx.org/docs/#installing) for the options.
 
-This uses two things we haven't imported yet. Update the imports at the top of the file:
+## 1. Add a URL
 
-```{.python filename="todo/views.py"}
-from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
-```
-
-## 2. Add a URL
+We'll need the browser to send a request to the backend. Let's set up a url for it to point at:
 
 Open `todo/urls.py` and add a new path:
 
@@ -55,12 +45,44 @@ urlpatterns = [
 
 The `<int:pk>` part captures a number from the URL and passes it to the view as `pk`. So a request to `/todo/3/toggle/` calls `toggle_todo_done(request, pk=3)`.
 
+The `toggle_todo_done` view doesn't exist yet, so if your server is running it will show an error. That's expected. We'll write the view next.
+
+## 2. Add a view
+
+Open `todo/views.py`. Our new view will need two things we haven't imported yet. Update the imports at the top of the file:
+
+```{.python filename="todo/views.py"}
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+```
+
+Then add a new view function at the bottom:
+
+```{.python filename="todo/views.py"}
+def toggle_todo_done(request, pk):
+    todo = get_object_or_404(TodoItem, pk=pk)
+    todo.done = not todo.done
+    todo.save()
+    return HttpResponse()
+```
+
+Here's what it does:
+
+- `pk` is the "primary key" of the todo item: its unique id in the database. It comes from the URL we just added.
+- `get_object_or_404` fetches the item. If there's no item with that `pk`, Django returns a "404 Not Found" response instead.
+- `todo.done = not todo.done` flips the value: `True` becomes `False`, and `False` becomes `True`.
+- `todo.save()` writes the change to the database.
+- `HttpResponse()` sends back an empty response. We don't need to send anything back yet. We just want the database to be updated.
+
 ## 3. Make the checkbox talk to the server
 
 Now for the HTMX part. Open `todo/templates/todo/partials/todo_item.html` and add two attributes to the checkbox:
 
 ```{.django filename="todo/templates/todo/partials/todo_item.html"}
-<input type="checkbox" {% if item.done %}checked{% endif %} hx-trigger="click" hx-post="{% url 'toggle_todo_done' item.pk %}">
+<input type="checkbox"
+       {% if item.done %}checked{% endif %}
+       hx-trigger="click"
+       hx-post="{% url 'toggle_todo_done' item.pk %}">
 ```
 
 - `hx-trigger="click"` tells HTMX to act when the checkbox is clicked.
@@ -68,6 +90,20 @@ Now for the HTMX part. Open `todo/templates/todo/partials/todo_item.html` and ad
 - `{% url 'toggle_todo_done' item.pk %}` builds the URL for us, using the `name` we gave the path in `urls.py`. For an item with `pk` 3, it becomes `/todo/3/toggle/`.
 
 We don't need `hx-target` or `hx-swap` here. The server sends back an empty response, so there's nothing to put on the page.
+
+If you're new to Django or Django templates, it helps to see what the browser actually receives. The browser never sees `{% url ... %}`: Django replaces it with a real URL before sending the page. Refresh the page, open your browser's developer tools, and use the **Elements** tab to find one of the checkboxes. Look at its `hx-post` attribute. You should see something like `hx-post="/todo/3/toggle/"`.
+
+::: {.callout-note collapse="true"}
+## What are the browser's developer tools?
+
+Every modern browser has built-in developer tools. Open them with `F12`, or right-click the page and choose **Inspect**. Right-clicking a checkbox and choosing **Inspect** takes you straight to its HTML.
+
+The **Elements** tab (called **Inspector** in Firefox) lets you look at the HTML on the page as it is right now.
+
+The **Network** tab shows every request the page sends. Click on a request to see exactly what went out and what came back: the URL, the headers, the content, and the status code (like `200 OK` or `403 Forbidden`).
+
+A common beginner mistake: if you see a **500** error in the Network tab, the problem is not in the frontend. Something crashed on the server. Look at the terminal where Django is running to find the full traceback.
+:::
 
 ## 4. Try it out
 
@@ -101,6 +137,18 @@ Refresh the page and click a checkbox. This time, the Network tab shows the requ
 Now refresh the page. The checkbox stays ticked. 🎉 It was saved to the database.
 
 You might notice something odd though. When you tick an item, it doesn't get crossed out until you refresh the page. That's because the crossed-out styling comes from the server, and we're not re-rendering anything yet. We'll fix that in the next goal.
+
+## What we just did
+
+Here's the whole journey, from click to database:
+
+![Clicking a checkbox makes HTMX send a request to Django, which saves the change. The response comes back empty, and nothing on the page changes.](diagrams/htmx-checkbox-saves-to-db.drawio.svg){#fig-htmx-checkbox-saves-to-db fig-alt="On the left, a Browser box holds a Checkbox and HTMX. An arrow labelled click goes from the Checkbox to HTMX. An arrow labelled POST /todo/<int:pk>/toggle/, for example /todo/3/toggle/, goes from HTMX to todo/urls.py inside the Django server. From there, an arrow goes down to the toggle_todo_done view, and another arrow labelled todo.save() goes down to TodoItem (the database). A dashed arrow labelled empty response (not used) goes from the view back to HTMX."}
+
+1. You click the checkbox. Because of `hx-trigger="click"`, HTMX notices.
+2. Because of `hx-post`, HTMX sends a `POST` request to `/todo/<int:pk>/toggle/`, for example `/todo/3/toggle/`. Thanks to `hx-headers`, the CSRF token goes with it in a header.
+3. Django looks the URL up in `todo/urls.py` and calls the `toggle_todo_done` view.
+4. The view flips `done` and calls `todo.save()`, which updates the database.
+5. The view sends back an empty response. HTMX doesn't do anything with it, so the page doesn't change.
 
 ## Recap
 

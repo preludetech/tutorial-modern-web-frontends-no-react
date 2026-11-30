@@ -27,9 +27,8 @@
                  x-show="open">
                 <path d="M6 15l6-6 6 6" />
             </svg>
-        </svg>
-    </button>
-</div>
-<p class="mb-0 {% if item.done %}line-through text-gray-400{% else %} text-gray-600 {% endif %}"
-   x-show="open">{{ item.description }}</p>
+        </button>
+    </div>
+    <p class="mb-0 {% if item.done %}line-through text-gray-400{% else %} text-gray-600 {% endif %}"
+       x-show="open">{{ item.description }}</p>
 </div>

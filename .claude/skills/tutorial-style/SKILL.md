@@ -71,6 +71,10 @@ In this order:
 - Plain words, short sentences, one idea per sentence. Second person for the reader ("you"), "we" for what we build together.
 - **Define a term in bold the first time**, then use it the same way everywhere.
 - Explain jargon in passing: "a CDN (Content Delivery Network)".
+- **Never imply something should be simple, easy, obvious, quick or straightforward for the reader.** That includes "just" in the sense of "only" ("just add a line"). If the reader is confused, they'll feel stupid. Describe what the thing does instead: "Here's how it works:", not "The idea is simple:".
+  - This is about the reader's experience. Arguing for simplicity is fine: "simple architecture means simple context", "start small".
+  - It applies to our own prose only. Quotes from elsewhere (such as the Zen of Python) stay word for word. Never reword a quote to follow this guide.
+- **No slop.** Don't end a section with a punchline that restates what was just said ("That's the big idea: ...", "And that's the magic!"). Don't hype ("powerful", "perfect", "seamless"). If a sentence adds nothing new, cut it.
 - British spelling (labelled, colour).
 - Scope stays tiny. Name what we skip rather than half-teaching it.
 

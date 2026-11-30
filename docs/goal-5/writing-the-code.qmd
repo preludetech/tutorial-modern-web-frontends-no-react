@@ -103,10 +103,18 @@ uv run pytest --headed
 A browser window flashes up and disappears. It's too fast to see much, so slow it down. `--slowmo` waits the given number of milliseconds before each thing Playwright does:
 
 ```bash
-uv run pytest --headed --slowmo 1000
+uv run pytest --headed --slowmo 5000
 ```
 
-Now you can watch the page load before the window closes. Headed mode is handy when a test fails and you can't work out why. Use headless the rest of the time, because it's faster.
+Now you can watch the page load before the window closes.
+
+::: {.callout-note collapse="true"}
+## Where did my todo items go?
+
+The page shows no todo items, even if you added some while running the app. That's expected. When pytest runs, pytest-django creates a separate **test database** and points the app at it. The test database starts empty, and it's thrown away when the tests finish, so your real data is never touched.
+:::
+
+Headed mode is handy when a test fails and you can't work out why. Use headless the rest of the time, because it's faster.
 
 ## 4. Test ticking a todo item
 

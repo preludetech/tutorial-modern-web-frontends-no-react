@@ -14,7 +14,8 @@ website:
       - index.qmd
       - 01-tools-we-will-cover.qmd
       - 02-why-this-matters.qmd
-      - 03-setting-up-the-project.qmd
+      - 03-what-to-expect.qmd
+      - 04-setting-up-the-project.qmd
       - section: goal-1/index.qmd
         contents:
           - goal-1/introduction-to-htmx.qmd

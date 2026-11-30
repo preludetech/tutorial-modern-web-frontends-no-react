@@ -1,0 +1,25 @@
+---
+title: "Brought to you by Prelude"
+---
+
+This tutorial is brought to you by [Prelude](https://prelude.tech/).
+
+Prelude helps companies build stronger, more effective software teams. We run practical, hands-on training that's based on evidence, real experience and real learner feedback.
+
+## Group workshops
+
+You can book a [group workshop](https://prelude.tech/workshops) for your team. There's a whole list of technical workshops to choose from, including one on the tools in this tutorial.
+
+Need something different? We also run custom workshops built around what your team needs.
+
+## Coaching
+
+We also offer coaching in:
+
+- Software development
+- Agentic engineering
+- Professional skills and teamwork
+
+## Get in touch
+
+To book a workshop or ask about coaching, email [hello@prelude.tech](mailto:hello@prelude.tech).

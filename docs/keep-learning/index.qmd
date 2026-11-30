@@ -1,0 +1,12 @@
+---
+title: "Keep learning"
+---
+
+You made it to the end. 🎉
+
+You now have a working todo app built with HTMX, Alpine.js, Tailwind and Playwright. That's a solid base to build on.
+
+This section has two pages to help you keep going:
+
+- [Extra challenges](extra-challenges.qmd): features to add to the todo app on your own.
+- [What to learn next](what-to-learn-next.qmd): where to go to deepen your skills.

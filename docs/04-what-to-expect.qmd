@@ -16,9 +16,9 @@ We stick to the basics, so we won't cover things like:
 
 - Real-time updates pushed from the server (for example, using websockets)
 - Updating several parts of the page at the same time
-- Authentication
 - Handling errors from the backend
 - Working with bigger, more complex data
+- Integrating with your chosen authentication and authorization tools
 
 All of this is possible with the tools we cover. By the end of this tutorial, you'll understand the basics well enough to figure these out yourself.
 

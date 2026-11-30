@@ -56,3 +56,23 @@ blockquote {
   border-left: 4px solid $soft-green;
   background: rgba($soft-green, 0.1);
 }
+
+// Prelude logo in the page footer
+.footer-logo {
+  height: 28px;
+  margin-left: 0.4em;
+  vertical-align: middle;
+}
+
+// Breathing room above the footer content
+.nav-footer {
+  padding-top: 1em;
+}
+
+// White Prelude leaf in the navbar
+.navbar-logo {
+  filter: brightness(0) invert(1);
+  height: 40px;
+  max-height: 40px;
+  padding-right:0.5em;
+}

@@ -1,0 +1,154 @@
+---
+title: "How Tailwind is set up"
+---
+
+All the styling in this project comes from Tailwind. It isn't the main point of this tutorial, so we won't go deep. This page explains what Tailwind is, how we've set it up, and then gives you a few things to play with.
+
+## What is Tailwind?
+
+[Tailwind CSS](https://tailwindcss.com/) is a CSS framework made of small **utility classes**. Each class does one small job. For example:
+
+- `font-bold` makes text bold.
+- `text-gray-400` makes text light grey.
+- `rounded-lg` gives an element rounded corners.
+- `p-4` adds some padding.
+
+Instead of writing your own CSS in a separate file, you style an element by adding classes directly in your HTML:
+
+```html
+<p class="font-bold text-gray-400">Hello</p>
+```
+
+Tailwind finds the classes you used, and creates the CSS for them.
+
+## How we've set it up
+
+We use Tailwind classes all over our templates, for example in `home.html` and `partials/todo_item.html`. Tailwind itself is loaded and configured in one place: `todo/templates/todo/_base.html`. Every page is built on top of `_base.html`, so the classes work everywhere.
+
+Here is how it is set up:
+
+### 1. Load Tailwind from a CDN
+
+```{.django filename="todo/templates/todo/_base.html"}
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+```
+
+This loads Tailwind's [browser build](https://tailwindcss.com/docs/installation/play-cdn). It runs in your browser, looks at the classes on the page, and generates the CSS on the fly.
+
+### 2. Define our own colour
+
+```{.django filename="todo/templates/todo/_base.html"}
+<style type="text/tailwindcss">
+    @theme {
+        --color-primary: teal;
+    }
+    ...
+</style>
+```
+
+- `type="text/tailwindcss"` tells the browser build to read this block as Tailwind, not plain CSS.
+- [`@theme`](https://tailwindcss.com/docs/theme) adds our own values to Tailwind. Because this one is called `--color-primary`, we get classes like `text-primary`, `bg-primary` and `border-primary` for free.
+
+Now we can use our primary color wherever we need to, and if we want to change it we can change it in one place.
+
+### 3. Give plain HTML elements a default style
+
+```{.django filename="todo/templates/todo/_base.html"}
+@layer base {
+    h1 { @apply text-3xl font-bold mb-4 text-primary; }
+    h2 { @apply text-2xl font-semibold mb-3 text-primary; }
+    ...
+    button {
+        @apply bg-primary text-white px-4 py-2 rounded cursor-pointer hover:opacity-90 self-start;
+    }
+}
+```
+
+- `@layer base` holds the default styles for plain elements like `h1` and `button`.
+- [`@apply`](https://tailwindcss.com/docs/functions-and-directives#apply-directive) lets us use Tailwind classes inside CSS. So every `h1` gets `text-3xl font-bold mb-4 text-primary`, without us adding those classes to each one.
+
+This keeps our templates short. We only add classes in the HTML when something needs to look different from the default, like each todo item's card.
+
+::: {.callout-note}
+## This is not a production setup
+
+This isn't how you would set up Tailwind in production. The browser build loads more data than it needs to, and makes the browser do extra work to generate the CSS on every page load. In many cases that's fine. In a serious project, you would use the [Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli) to generate only the CSS that the browser needs, ahead of time.
+:::
+
+## Play with it
+
+The best way to get a feel for Tailwind is to change some classes and watch what happens. Make sure the development server is running and open <http://127.0.0.1:8000/>. The page reloads every time you save.
+
+### Change the primary colour
+
+Open `todo/templates/todo/_base.html` and change `teal` to something else:
+
+```{.django filename="todo/templates/todo/_base.html"}
+@theme {
+    --color-primary: crimson;
+}
+```
+
+The headings, buttons, checkboxes and scrollbar all change together, because they all use `primary`.
+
+Some colours to try:
+
+- Any [CSS colour name](https://developer.mozilla.org/en-US/docs/Web/CSS/named-color): `crimson`, `rebeccapurple`, `darkorange`, `royalblue`, `seagreen`.
+- A hex code: `#e11d48`, `#7c3aed`, `#0284c7`.
+
+### Change the text sizes
+
+In the same file, find the `h1` and `h2` lines and change their size classes:
+
+```{.django filename="todo/templates/todo/_base.html"}
+h1 { @apply text-6xl font-bold mb-4 text-primary; }
+h2 { @apply text-sm font-semibold mb-3 text-primary; }
+```
+
+Tailwind's [font sizes](https://tailwindcss.com/docs/font-size) go from small to big:
+
+`text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, ... all the way up to `text-9xl`.
+
+Try making the `p` text bigger too, by adding a size to its line:
+
+```{.django filename="todo/templates/todo/_base.html"}
+p { @apply mb-4 text-xl; }
+```
+
+### Change the todo item cards
+
+Open `todo/templates/todo/partials/todo_item.html`. The first line styles the card around each todo item:
+
+```{.django filename="todo/templates/todo/partials/todo_item.html"}
+<div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+```
+
+Change `rounded-lg` to change how round the corners are. Some [border radius](https://tailwindcss.com/docs/border-radius) options:
+
+- `rounded-none`: sharp corners.
+- `rounded-sm`, `rounded-md`, `rounded-lg`: a little rounder each time.
+- `rounded-xl`, `rounded-2xl`, `rounded-3xl`: very round.
+- `rounded-full`: as round as it gets. Each card turns into a pill.
+
+Change `border-gray-200` to change the [border colour](https://tailwindcss.com/docs/border-color):
+
+- `border-gray-400`: a darker grey. The number goes from `50` (lightest) to `950` (darkest).
+- `border-sky-500`, `border-amber-400`, `border-rose-300`: any of [Tailwind's colours](https://tailwindcss.com/docs/colors).
+- `border-primary`: our own colour from `@theme`.
+
+Hard to see? Make the border thicker by changing `border` to `border-4`.
+
+::: {.callout-tip}
+When you're done playing, undo your changes so your code matches the rest of the tutorial:
+
+```bash
+git restore todo/templates
+```
+:::
+
+## Learn more
+
+- [Tailwind CSS docs](https://tailwindcss.com/docs)
+- [Tailwind browser build (Play CDN)](https://tailwindcss.com/docs/installation/play-cdn)
+- [Theme variables (`@theme`)](https://tailwindcss.com/docs/theme)
+- [Functions and directives (`@apply`, `@layer`)](https://tailwindcss.com/docs/functions-and-directives)

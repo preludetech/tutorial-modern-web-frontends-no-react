@@ -4,18 +4,27 @@ project:
 website:
   title: "Modern Web Frontends (No React)"
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
+    logo: images/prelude-leaf.png
+    logo-alt: "Prelude leaf"
+    # left:
+    #   - href: index.qmd
+    #     text: Home
+  page-footer:
+    center: |
+      Brought to you by [![](/images/prelude-logo.png){.footer-logo fig-alt="Prelude"}](https://prelude.tech)
   sidebar:
     style: docked
     collapse-level: 1
     contents:
       - index.qmd
-      - 01-tools-we-will-cover.qmd
+      - 00-brought-to-you-by-prelude.qmd
+      - 01-what-modern-frontends-need.qmd
       - 02-why-this-matters.qmd
-      - 03-what-to-expect.qmd
-      - 04-setting-up-the-project.qmd
+      - 03-but-wont-ai-save-us.qmd
+      - 04-what-to-expect.qmd
+      - 05-setting-up-the-project.qmd
+      - 06-understanding-the-code.qmd
+      - 07-tailwind-setup.qmd
       - section: goal-1/index.qmd
         contents:
           - goal-1/introduction-to-htmx.qmd
@@ -34,8 +43,12 @@ website:
       - section: goal-5/index.qmd
         contents:
           - goal-5/introduction-to-playwright.qmd
+          - goal-5/exploring-with-codegen.qmd
           - goal-5/writing-the-code.qmd
-      - goal-6-keep-learning.qmd
+      - section: keep-learning/index.qmd
+        contents:
+          - keep-learning/extra-challenges.qmd
+          - keep-learning/what-to-learn-next.qmd
 
 format:
   html:

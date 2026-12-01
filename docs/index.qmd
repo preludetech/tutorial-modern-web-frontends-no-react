@@ -4,6 +4,8 @@ title: "Modern Python Web Frontends Without React"
 
 This tutorial introduces the basics of four frontend tools: HTMX, Alpine.js, Tailwind and Playwright. They all work alongside a normal server-rendered web app, so you don't need React or a JavaScript build step.
 
+The [slides for this tutorial](slides/index.html) are also available.
+
 ## The main tools
 
 ### HTMX

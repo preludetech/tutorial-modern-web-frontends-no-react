@@ -6,13 +6,13 @@ Over five goals, we turned a todo list that only showed items into one you can t
 
 ## What modern frontends need
 
-In [What modern frontends need](01-what-modern-frontends-need.qmd), we listed what a frontend actually has to do. Here's how we covered each one:
+In [What modern frontends need](goal-0/what-modern-frontends-need.qmd), we listed what a frontend actually has to do. Here's how we covered each one:
 
 - **Render HTML.** Django renders the page from templates. We split pieces of the page into partials, like `partials/todo_item.html`, so the server can render them on their own.
 - **React to events.** HTMX's `hx-trigger` sends a request when a checkbox is clicked (goal 1). Alpine's `x-on:click` flips a value when an arrow is clicked (goal 4).
 - **Send data to the backend.** HTMX's `hx-post` saves the checkbox change, and `hx-headers` sends Django's CSRF token with it (goal 1).
 - **Re-render parts of the page when needed.** The server sends back HTML, and `hx-target` and `hx-swap` say where it goes. First one todo item (goal 2), then the whole list, so it stays sorted (goal 3).
-- **Sometimes, show live updates sent by the backend.** We skipped this one, as promised in [What to expect](04-what-to-expect.qmd). HTMX can do it too.
+- **Sometimes, show live updates sent by the backend.** We skipped this one, as promised in [What to expect](goal-0/what-to-expect.qmd). HTMX can do it too.
 - **Sometimes, manage a bit of state in the browser.** Alpine's `x-data` gives each todo item its own `open` state, and `x-show` shows the description when it's open (goal 4).
 
 On top of that, Tailwind's utility classes styled everything, and Playwright drove a real browser to test the features we built (goal 5).

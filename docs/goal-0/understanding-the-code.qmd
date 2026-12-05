@@ -147,6 +147,6 @@ The rendered template is plain HTML. Django sends it back to the browser as the 
 
 ## The big picture
 
-![A request travels through the URL configs to a view, which gets data from the database and renders a template into the HTML response.](diagrams/django-request-response-cycle.drawio.svg){#fig-django-request-response-cycle fig-alt="A tall Browser box on the left, and a Django server box on the right. An arrow labelled request goes from Browser into the Django server, to config/urls.py, then on to todo/urls.py, then to views.home. From views.home an arrow points down to TodoItem (database), and from there down to render() with template + context. A final arrow labelled HTML response goes from render() back to the Browser."}
+![A request travels through the URL configs to a view, which gets data from the database and renders a template into the HTML response.](../diagrams/django-request-response-cycle.drawio.svg){#fig-django-request-response-cycle fig-alt="A tall Browser box on the left, and a Django server box on the right. An arrow labelled request goes from Browser into the Django server, to config/urls.py, then on to todo/urls.py, then to views.home. From views.home an arrow points down to TodoItem (database), and from there down to render() with template + context. A final arrow labelled HTML response goes from render() back to the Browser."}
 
 Every feature we build in this tutorial follows this same pattern. HTMX just lets us send these requests without reloading the whole page, and swap the HTML we get back into the right place.

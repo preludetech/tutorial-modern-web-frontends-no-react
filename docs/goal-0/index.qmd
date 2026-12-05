@@ -1,0 +1,11 @@
+---
+title: "Goal 0: Groundwork"
+---
+
+Before we write any code, we'll lay the groundwork. In this goal, we'll:
+
+- Look at what a modern frontend needs to do, and why that matters
+- Talk about where AI fits in
+- Set out what this tutorial covers, and what it skips
+- Set up the project and get to know the code
+- Set up Tailwind

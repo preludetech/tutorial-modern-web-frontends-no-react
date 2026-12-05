@@ -9,7 +9,7 @@ Find the tutorial documentation here:
 
 We'll be adding modern frontend features to a Django project. It's best to have the project up and running before the workshop starts. Please follow these instructions:
 
-[docs/05-setting-up-the-project.qmd](docs/05-setting-up-the-project.qmd)
+[docs/goal-0/setting-up-the-project.qmd](docs/goal-0/setting-up-the-project.qmd)
 
 ## Running the tutorial docs site locally
 

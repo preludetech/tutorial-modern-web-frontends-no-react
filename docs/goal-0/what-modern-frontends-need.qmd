@@ -10,7 +10,7 @@ Before we look at the tools, it helps to know how frontend development got so co
 
 Web apps used to work like this: the browser asks for a page, the server builds the HTML and sends it back. Click a link or submit a form, and you get a whole new page.
 
-![The server does all the work: every click sends a request, and the server sends back a whole new page.](diagrams/server-rendered-html.drawio.svg){#fig-server-rendered-html fig-alt="On the left, a Browser box holding a Page. On the right, a Server box labelled builds the whole page. An arrow labelled click a link or submit a form goes from the Page to the Server, and an arrow labelled a whole new HTML page comes back to the Page."}
+![The server does all the work: every click sends a request, and the server sends back a whole new page.](../diagrams/server-rendered-html.drawio.svg){#fig-server-rendered-html fig-alt="On the left, a Browser box holding a Page. On the right, a Server box labelled builds the whole page. An arrow labelled click a link or submit a form goes from the Page to the Server, and an arrow labelled a whole new HTML page comes back to the Page."}
 
 This was simple. All the logic lived on the server, in one codebase. But every interaction meant a full page reload, and users wanted something that felt more interactive.
 
@@ -19,7 +19,7 @@ This was simple. All the logic lived on the server, in one codebase. But every i
 
 [jQuery](https://jquery.com/) made it easy to send requests in the background (AJAX) and update bits of the page without a reload.
 
-![jQuery code in the browser sits between the page and the server: it handles events, asks the server for JSON, and updates the DOM by hand.](diagrams/jquery-ajax.drawio.svg){#fig-jquery-ajax fig-alt="A Browser box holds a Page (the DOM) and a jQuery code box labelled event handlers. An arrow labelled event goes from the Page to the jQuery code, and an arrow labelled update the DOM goes back. Outside the browser, a Server box labelled JSON API. An arrow labelled AJAX request goes from the jQuery code to the Server, and an arrow labelled JSON comes back."}
+![jQuery code in the browser sits between the page and the server: it handles events, asks the server for JSON, and updates the DOM by hand.](../diagrams/jquery-ajax.drawio.svg){#fig-jquery-ajax fig-alt="A Browser box holds a Page (the DOM) and a jQuery code box labelled event handlers. An arrow labelled event goes from the Page to the jQuery code, and an arrow labelled update the DOM goes back. Outside the browser, a Server box labelled JSON API. An arrow labelled AJAX request goes from the jQuery code to the Server, and an arrow labelled JSON comes back."}
 
 This worked well for small things. But as pages got more interactive, the code turned into a tangle of event handlers and DOM updates. It was hard to keep track of what was on the page, and why.
 
@@ -31,7 +31,7 @@ Debugging and testing got harder too. If something went wrong on the page, it co
 
 Frameworks like [AngularJS](https://angularjs.org/) brought structure. The page was now an app running in the browser, with its own data, templates and logic.
 
-![The app now lives in the browser, with its own data, templates and logic. The server just serves JSON.](diagrams/angular-app-in-browser.drawio.svg){#fig-angular-app-in-browser fig-alt="A Browser box holds a Page and an Angular app box, which contains three smaller boxes: Data, Templates and Logic. An arrow labelled events goes from the Page to the app, and an arrow labelled render goes back. Outside the browser, a Server box labelled JSON API. An arrow labelled fetch data goes from the app to the Server, and an arrow labelled JSON comes back."}
+![The app now lives in the browser, with its own data, templates and logic. The server just serves JSON.](../diagrams/angular-app-in-browser.drawio.svg){#fig-angular-app-in-browser fig-alt="A Browser box holds a Page and an Angular app box, which contains three smaller boxes: Data, Templates and Logic. An arrow labelled events goes from the Page to the app, and an arrow labelled render goes back. Outside the browser, a Server box labelled JSON API. An arrow labelled fetch data goes from the app to the Server, and an arrow labelled JSON comes back."}
 
 ### React and components
 
@@ -45,7 +45,7 @@ Meanwhile, browsers and JavaScript itself were changing fast. New language featu
 
 So developers started writing modern JavaScript (and later TypeScript) and using tools to transpile it into older JavaScript that every browser could run. Add bundlers, minifiers and package managers, and you now have a build pipeline just to get your code into the browser.
 
-![The frontend and the backend each have their own build and test pipelines, and integration tests are needed to check that the two work together.](diagrams/build-and-test-pipelines.drawio.svg){#fig-build-and-test-pipelines fig-alt="Two code boxes on the left: Frontend code (TypeScript, Sass) at the top and Backend code (Python) at the bottom. Frontend code feeds two rows. The Frontend test pipeline runs Linter, Type checker, Unit tests, then Browser tests. The Frontend build pipeline runs Transpiler, Bundler, Minifier, then Browser. Backend code also feeds two rows. The Backend build pipeline runs Install packages, Build image, Deploy, then Server. The Backend test pipeline runs Linter, Type checker, Unit tests, then API tests. In the middle on the right, an Integration tests box has an arrow coming down from Browser and an arrow coming up from Server."}
+![The frontend and the backend each have their own build and test pipelines, and integration tests are needed to check that the two work together.](../diagrams/build-and-test-pipelines.drawio.svg){#fig-build-and-test-pipelines fig-alt="Two code boxes on the left: Frontend code (TypeScript, Sass) at the top and Backend code (Python) at the bottom. Frontend code feeds two rows. The Frontend test pipeline runs Linter, Type checker, Unit tests, then Browser tests. The Frontend build pipeline runs Transpiler, Bundler, Minifier, then Browser. Backend code also feeds two rows. The Backend build pipeline runs Install packages, Build image, Deploy, then Server. The Backend test pipeline runs Linter, Type checker, Unit tests, then API tests. In the middle on the right, an Integration tests box has an arrow coming down from Browser and an arrow coming up from Server."}
 
 CSS couldn't keep up either. Styling a big app with plain CSS got messy, so preprocessors, CSS-in-JS libraries and CSS frameworks appeared too.
 
@@ -74,7 +74,7 @@ A lot of clever machinery works behind the scenes to make this feel smooth. The 
 
 Look at the pattern:
 
-![Every solution brings a new problem, which gets solved with yet another complicated solution.](diagrams/problem-solution-cycle.drawio.svg){#fig-problem-solution-cycle fig-alt="Four boxes climbing like a staircase from bottom left to top right: Problem, Complicated solution, New problem, Another complicated solution. An arrow steps up from each box to the next, and a last arrow steps up from Another complicated solution to an ellipsis, showing the climb carries on."}
+![Every solution brings a new problem, which gets solved with yet another complicated solution.](../diagrams/problem-solution-cycle.drawio.svg){#fig-problem-solution-cycle fig-alt="Four boxes climbing like a staircase from bottom left to top right: Problem, Complicated solution, New problem, Another complicated solution. An arrow steps up from each box to the next, and a last arrow steps up from Another complicated solution to an ellipsis, showing the climb carries on."}
 
 Every time a new problem came up, a new solution was layered on top. Nothing was taken away.
 

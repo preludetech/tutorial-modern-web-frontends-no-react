@@ -6,6 +6,7 @@ project:
 
 website:
   title: "Modern Web Frontends (No React)"
+  page-navigation: true
   navbar:
     logo: images/prelude-leaf.png
     logo-alt: "Prelude leaf"
@@ -20,14 +21,16 @@ website:
     collapse-level: 1
     contents:
       - index.qmd
-      - 00-brought-to-you-by-prelude.qmd
-      - 01-what-modern-frontends-need.qmd
-      - 02-why-this-matters.qmd
-      - 03-but-wont-ai-save-us.qmd
-      - 04-what-to-expect.qmd
-      - 05-setting-up-the-project.qmd
-      - 06-understanding-the-code.qmd
-      - 07-tailwind-setup.qmd
+      - brought-to-you-by-prelude.qmd
+      - section: goal-0/index.qmd
+        contents:
+          - goal-0/what-modern-frontends-need.qmd
+          - goal-0/why-this-matters.qmd
+          - goal-0/but-wont-ai-save-us.qmd
+          - goal-0/what-to-expect.qmd
+          - goal-0/setting-up-the-project.qmd
+          - goal-0/understanding-the-code.qmd
+          - goal-0/tailwind-setup.qmd
       - section: goal-1/index.qmd
         contents:
           - goal-1/introduction-to-htmx.qmd

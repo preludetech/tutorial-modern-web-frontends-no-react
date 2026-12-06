@@ -63,3 +63,11 @@ format:
       - cosmo
       - prelude.scss
     toc: true
+    # Quarto's docked-sidebar layout is left-aligned and puts all spare width
+    # on the far right. Wider gutters and columns use some of it as breathing
+    # room between the sidebar, the content and "On this page".
+    grid:
+      sidebar-width: 280px
+      body-width: 900px
+      margin-width: 280px
+      gutter-width: 3rem
